@@ -1,0 +1,15 @@
+# Android build artifacts / signing material (never commit)
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+KEYSTORE-PASSWORD.txt
+local.properties
+.gradle/
+build/
+twa/.gradle/
+twa/build/
+twa/app/build/
+twa/app/release/
+twa/local.properties

@@ -1,0 +1,11 @@
+# MobinMotor — https://mobiinmotor.example.com
+# Old domain (tamir.example.com) stays active for the installed app.
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /my
+Disallow: /dashboard
+Disallow: /staff
+Disallow: /api/
+
+Sitemap: https://mobiinmotor.example.com/sitemap.xml

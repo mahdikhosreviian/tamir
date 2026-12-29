@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>داشبورد تعمیرگاه | نمای امروز</title>
+<meta name="description" content="داشبورد روزانه تعمیرگاه: خودروهای داخل، تعمیرات فعال، منتظر تایید، آماده تحویل، درآمد و دریافتی امروز.">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><path d='M28 74V28h9l13 23 13-23h9v46H62V46L50 68 38 46v28z' fill='%23f59e0b'/></svg>">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+<div class="layout">
+  <aside class="sidebar" id="sideBar" aria-label="منوی اصلی">
+    <a class="brand" href="#"><span class="brand-mark">M</span><span class="brand-text"><strong>MobinMotor</strong><small>پنل مدیریت</small></span></a>
+    <nav class="side-nav">
+      <span class="side-title">اصلی</span>
+      <a href="#" class="active">داشبورد</a>
+      <a href="../board/index.html">پذیرش‌ها</a>
+      <a href="#" data-soon="خودروها">خودروها</a>
+      <a href="#" data-soon="مشتری‌ها">مشتری‌ها</a>
+      <span class="side-title">کارگاه</span>
+      <a href="../board/index.html">تعمیرات</a>
+      <a href="#" data-soon="عیب‌یابی">عیب‌یابی</a>
+      <a href="#" data-soon="انبار">انبار</a>
+      <span class="side-title">مالی</span>
+      <a href="#" data-soon="فاکتورها">فاکتورها</a>
+      <a href="#" data-soon="امور مالی">امور مالی</a>
+      <span class="side-title">سیستم</span>
+      <a href="#" data-soon="باشگاه مشتریان">باشگاه مشتریان</a>
+      <a href="#" data-soon="کمپین‌ها">کمپین‌ها</a>
+      <a href="#" data-soon="گزارش‌ها">گزارش‌ها</a>
+      <a href="#" data-soon="تنظیمات">تنظیمات</a>
+    </nav>
+    <div class="side-foot"><span class="demo-pill">حالت نمایشی</span><small>داده واقعی از API می‌آید</small></div>
+  </aside>
+  <div class="side-backdrop" id="sideBackdrop" hidden></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sideBar">☰</button>
+      <div class="topbar-title"><strong id="hello">سلام 👋</strong><small id="todayLine">نمای امروز</small></div>
+      <div class="topbar-actions">
+        <span class="mode-pill demo" id="modePill">○ نمایشی</span>
+        <span class="open-badge" id="openBadge">باز است</span>
+        <button class="btn btn-primary" id="quickBtn">+ عملیات سریع</button>
+        <button class="btn btn-ghost" id="logoutBtn" hidden>خروج</button>
+      </div>
+    </header>
+    <div class="loginbar" id="loginBar">
+      <input id="loginUser" placeholder="نام کاربری" aria-label="نام کاربری" autocomplete="username">
+      <input id="loginPass" type="password" placeholder="رمز عبور" aria-label="رمز عبور" autocomplete="current-password">
+      <button class="btn btn-primary" id="loginBtn">ورود و اتصال زنده</button>
+      <small>backend: 127.0.0.1:8001</small>
+    </div>
+
+    <main class="content" id="main">
+      <div class="demo-banner" id="demoNote" role="note">این داشبورد با <strong>داده نمایشی</strong> کار می‌کند. برای اتصال زنده وارد شوید.</div>
+      <div class="demo-banner live-note" id="liveNote" role="note" hidden>حالت زنده: شاخص‌ها از API واقعی خوانده می‌شوند.</div>
+      <div class="error-banner" id="errBanner" hidden>دریافت اطلاعات با خطا مواجه شد. <button id="retryBtn">تلاش مجدد</button></div>
+
+      <section aria-label="شاخص‌های امروز"><h2 class="sec-title">امروز</h2><div class="kpi-grid" id="kpiGrid"></div></section>
+
+      <section class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h2>منتظر تایید مشتری</h2><span class="count" id="approvalCount"></span></div>
+          <div id="approvalList" class="stack"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>منتظر قطعه</h2><span class="count" id="partCount"></span></div>
+          <div id="partList" class="stack"></div>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h2>آماده تحویل</h2><span class="count ok" id="readyCount"></span></div>
+          <div id="readyList" class="stack"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>فاکتورهای اخیر</h2></div>
+          <div id="invoiceList" class="stack"></div>
+        </div>
+      </section>
+
+      <section aria-label="هشدار انبار">
+        <div class="panel" id="stockPanel"><div class="panel-head"><h2>هشدار انبار</h2></div><div id="stockBox"></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="ناوبری موبایل">
+      <a href="#" class="active">خانه</a>
+      <a href="#" data-soon="خودروها">خودروها</a>
+      <button class="fab" id="fabBtn" aria-label="عملیات سریع">+</button>
+      <a href="../board/index.html">پذیرش‌ها</a>
+      <a href="#" data-soon="بیشتر">بیشتر</a>
+    </nav>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="quickSheet" hidden role="dialog" aria-label="عملیات سریع">
+  <h2>عملیات سریع</h2>
+  <div class="sheet-grid" id="actionGrid">
+    <button data-act="reception">پذیرش جدید</button><button data-act="customer">مشتری جدید</button><button data-act="vehicle">خودرو جدید</button>
+    <button data-act="repair">تعمیر جدید</button><button data-act="part">قطعه</button><button data-act="payment">پرداخت</button><button data-act="appointment">نوبت</button>
+  </div>
+  <div id="actionForm"></div>
+  <button class="btn btn-ghost sheet-close" id="sheetClose">بستن</button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="./app.js" defer></script>
+</body>
+</html>

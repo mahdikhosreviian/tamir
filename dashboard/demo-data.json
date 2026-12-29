@@ -1,0 +1,34 @@
+{
+  "_note": "DEMO DATA — adad haye namayeshi baraye didan layout. Dar backend vaghei, in file ba API jagozin mishe.",
+  "today": "1405-07-16",
+  "user": { "name": "مالک", "role": "owner" },
+  "kpis": {
+    "cars_in_shop": 6,
+    "active_repairs": 4,
+    "waiting_diagnosis": 2,
+    "waiting_part": 1,
+    "waiting_approval": 2,
+    "ready_delivery": 1,
+    "income_today": 12500000,
+    "received_today": 9000000,
+    "new_debt_today": 3500000,
+    "expense_today": 1800000,
+    "profit_today": 7200000
+  },
+  "waiting_approval_list": [
+    { "id": "RO-00101", "vehicle": "پژو 206 • ۱۲الف۳۴۵", "title": "تعویض لنت جلو", "total": 2400000 },
+    { "id": "RO-00102", "vehicle": "سمند • ۷۸ب۹۱۰", "title": "کمک‌فنر عقب", "total": 5100000 }
+  ],
+  "waiting_part_list": [
+    { "id": "RO-00098", "vehicle": "تیبا • ۳۳ج۷۷۷", "part": "دینام", "status": "سفارش شد" }
+  ],
+  "ready_list": [
+    { "id": "REC-1405-00120", "vehicle": "پژو 206 • ۱۲الف۳۴۵", "total": 2400000, "paid": 2400000 }
+  ],
+  "recent_invoices": [
+    { "no": "INV-0091", "customer": "علی رضایی", "total": 4350000, "status": "paid" },
+    { "no": "INV-0090", "customer": "مریم کریمی", "total": 1870000, "status": "unpaid" },
+    { "no": "INV-0089", "customer": "جواد محمدی", "total": 9200000, "status": "partial" }
+  ],
+  "low_stock": []
+}

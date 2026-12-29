@@ -1,0 +1,11 @@
+[Unit]
+Description=Tamir midnight digest (00:00 Tehran)
+After=network.target postgresql.service
+
+[Service]
+Type=oneshot
+User=tamir
+Group=tamir
+WorkingDirectory=/srv/tamir/backend
+EnvironmentFile=/srv/tamir/backend/.env
+ExecStart=/srv/tamir/backend/venv/bin/python manage.py run_automation --digest

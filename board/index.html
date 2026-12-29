@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تابلوی کارگاه | وضعیت خودروها</title>
+<meta name="description" content="تابلوی کانبان کارگاه: پذیرش، تشخیص، منتظر تایید، منتظر قطعه، تعمیر، تست، آماده تحویل.">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='%23f59e0b'>K</text></svg>">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#board">پرش به تابلو</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back" href="../landing/index.html" aria-label="بازگشت">→</a>
+    <div><strong>تابلوی کارگاه</strong><small id="subLine">۷ مرحله • داده نمایشی</small></div>
+    <div class="actions">
+      <span class="mode-pill demo" id="modePill">○ نمایشی</span>
+      <input id="search" type="search" placeholder="جستجو پلاک / مشکل…" aria-label="جستجو">
+      <button class="btn btn-primary" id="newBtn">+ پذیرش</button>
+      <button class="btn btn-ghost" id="logoutBtn" hidden>خروج</button>
+    </div>
+  </div>
+  <div class="loginbar" id="loginBar">
+    <div class="topbar-inner login-inner">
+      <input id="loginUser" placeholder="نام کاربری" aria-label="نام کاربری" autocomplete="username">
+      <input id="loginPass" type="password" placeholder="رمز عبور" aria-label="رمز عبور" autocomplete="current-password">
+      <button class="btn btn-primary" id="loginBtn">ورود و اتصال زنده</button>
+      <small>backend: 127.0.0.1:8001</small>
+    </div>
+  </div>
+</header>
+<main class="board-wrap">
+  <div class="demo-note" id="demoNote" role="note">حالت نمایشی: برای اتصال زنده وارد شوید. جابه‌جایی فقط به ستون قبلی/بعدی.</div>
+  <div class="demo-note live-note" id="liveNote" role="note" hidden>حالت زنده: تغییرات مستقیم روی API واقعی اعمال می‌شود.</div>
+  <div class="error-note" id="errBox" hidden>خطا در بارگذاری. <button id="retryBtn">تلاش مجدد</button></div>
+  <div class="board" id="board" role="list" aria-label="مراحل کارگاه"></div>
+</main>
+<div class="backdrop" id="sheetBackdrop" hidden></div>
+<aside class="sheet" id="createSheet" hidden role="dialog" aria-label="پذیرش جدید">
+  <h2>پذیرش جدید (۳۰ ثانیه‌ای)</h2>
+  <form id="createForm" class="sheet-form">
+    <label>مشتری<select id="fCustomer" required></select></label>
+    <label>خودرو<select id="fVehicle" required></select></label>
+    <label>کیلومتر<input id="fKm" type="number" min="0" required placeholder="145200"></label>
+    <label>مشکل<textarea id="fProblem" required placeholder="شرح مشکل…"></textarea></label>
+    <button class="btn btn-primary" type="submit">ثبت پذیرش</button>
+    <button class="btn btn-ghost" type="button" id="sheetClose">بستن</button>
+  </form>
+</aside>
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" hidden role="dialog" aria-label="جزئیات کارت">
+  <button class="drawer-close" id="drawerClose" aria-label="بستن">✕</button>
+  <div id="drawerBody"></div>
+  <div class="drawer-moves">
+    <button class="btn btn-ghost" id="movePrev">→ مرحله قبل</button>
+    <button class="btn btn-primary" id="moveNext">مرحله بعد ←</button>
+    <button class="btn btn-ok" id="deliverBtn">تحویل شد ✓</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="./app.js" defer></script>
+</body>
+</html>

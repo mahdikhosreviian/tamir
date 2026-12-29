@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily Tamir digest at midnight (Tehran)
+
+[Timer]
+OnCalendar=*-*-* 00:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

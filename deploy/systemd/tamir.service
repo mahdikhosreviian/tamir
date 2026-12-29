@@ -1,0 +1,24 @@
+[Unit]
+Description=Tamir Django backend (gunicorn)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+User=tamir
+Group=tamir
+WorkingDirectory=/srv/tamir/backend
+EnvironmentFile=/srv/tamir/backend/.env
+ExecStart=/srv/tamir/backend/venv/bin/gunicorn config.wsgi:application \
+    --bind 127.0.0.1:8001 \
+    --workers 2 \
+    --threads 2 \
+    --timeout 120 \
+    --access-logfile - \
+    --error-logfile -
+Restart=always
+RestartSec=3
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

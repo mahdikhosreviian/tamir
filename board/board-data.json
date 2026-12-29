@@ -1,0 +1,23 @@
+{
+  "_note": "DEMO DATA — board nemayshi. Transition ha faghat be sotun badi/ghabli mojaz an (validation samte client, backend ham bayad check kone).",
+  "flow": ["reception", "diagnosis", "waiting_approval", "waiting_part", "repair", "testing", "ready"],
+  "columns": [
+    { "id": "reception", "title": "پذیرش" },
+    { "id": "diagnosis", "title": "تشخیص" },
+    { "id": "waiting_approval", "title": "منتظر تایید" },
+    { "id": "waiting_part", "title": "منتظر قطعه" },
+    { "id": "repair", "title": "تعمیر" },
+    { "id": "testing", "title": "تست" },
+    { "id": "ready", "title": "آماده تحویل" }
+  ],
+  "cards": [
+    { "id": "REC-1405-00124", "vehicle": "پژو 206 • ۱۲الف۳۴۵", "km": 145200, "problem": "صدای تق‌تق صبح‌ها", "status": "reception", "priority": "normal" },
+    { "id": "REC-1405-00123", "vehicle": "سمند • ۷۸ب۹۱۰", "km": 98000, "problem": "کمک‌فنر عقب", "status": "diagnosis", "priority": "high" },
+    { "id": "RO-00101", "vehicle": "پژو 206 • ۱۲الف۳۴۵", "km": 145200, "problem": "تعویض لنت جلو • ۲٬۴۰۰٬۰۰۰", "status": "waiting_approval", "priority": "high" },
+    { "id": "RO-00102", "vehicle": "سمند • ۷۸ب۹۱۰", "km": 98000, "problem": "کمک‌فنر عقب • ۵٬۱۰۰٬۰۰۰", "status": "waiting_approval", "priority": "normal" },
+    { "id": "RO-00098", "vehicle": "تیبا • ۳۳ج۷۷۷", "km": 62000, "problem": "دینام — قطعه سفارش شد", "status": "waiting_part", "priority": "high" },
+    { "id": "RO-00095", "vehicle": "پراید • ۴۴د۵۵۶", "km": 110000, "problem": "صفحه کلاچ", "status": "repair", "priority": "normal" },
+    { "id": "RO-00093", "vehicle": "دنا • ۱۱ه۲۲۲", "km": 87000, "problem": "سرویس دوره‌ای + تست جاده", "status": "testing", "priority": "low" },
+    { "id": "REC-1405-00120", "vehicle": "پژو 207 • ۹۹و۱۱۱", "km": 73000, "problem": "تعویض روغن — آماده تحویل", "status": "ready", "priority": "normal" }
+  ]
+}
